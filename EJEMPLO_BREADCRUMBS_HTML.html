@@ -1,0 +1,137 @@
+<!-- 
+EJEMPLO DE BREADCRUMBS RENDERIZADO EN HTML
+============================================
+
+Los breadcrumbs se renderizan automáticamente al agregar el componente <x-breadcrumbs />
+en cualquier vista. A continuación se muestra un ejemplo de cómo se vería el HTML generado.
+-->
+
+<!-- EJEMPLO 1: Página de Listado de Productos -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded">
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/home" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Home
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Productos
+        </li>
+    </ol>
+</nav>
+
+<!-- EJEMPLO 2: Página de Nuevo Producto -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded">
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/home" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Home
+            </a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/productos" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Productos
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Nuevo Producto
+        </li>
+    </ol>
+</nav>
+
+<!-- EJEMPLO 3: Página de Editar Producto -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded">
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/home" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Home
+            </a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/productos" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Productos
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Editar: Laptop Dell Inspiron 15
+        </li>
+    </ol>
+</nav>
+
+<!-- EJEMPLO 4: Página de Listado de Almacenes -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded">
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/home" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Home
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Almacenes
+        </li>
+    </ol>
+</nav>
+
+<!-- EJEMPLO 5: Página de Crear Almacén -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded">
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/home" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Home
+            </a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/almacen" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Almacenes
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Crear Almacén
+        </li>
+    </ol>
+</nav>
+
+<!-- EJEMPLO 6: Página de Editar Almacén -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded">
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/home" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Home
+            </a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="http://localhost:8000/almacen" class="text-decoration-none">
+                <i class="fas fa-chevron-right"></i> Almacenes
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Editar: Almacén Central
+        </li>
+    </ol>
+</nav>
+
+<!--
+CARACTERÍSTICAS DEL HTML GENERADO:
+- aria-label="breadcrumb": Accesibilidad (ARIA)
+- class="breadcrumb bg-light p-3 rounded": Estilos Bootstrap 5
+- Links con class="text-decoration-none": Sin subrayados
+- Iconos FontAwesome (fa-chevron-right)
+- Último elemento con aria-current="page": Indicador de página actual
+- Responsive: Se adapta a diferentes tamaños de pantalla
+
+USO EN VISTAS:
+Simplemente agregar el componente en cualquier vista Blade:
+
+@extends('adminlte::page')
+
+@section('content')
+    <x-breadcrumbs />
+    
+    <!-- Tu contenido aquí -->
+@endsection
+
+El componente automáticamente:
+1. Lee la ruta actual
+2. Busca la configuración de breadcrumbs en routes/breadcrumbs.php
+3. Renderiza el HTML apropiado
+-->
